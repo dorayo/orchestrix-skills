@@ -176,6 +176,15 @@ test("every skill declares a model tier and both adapters resolve all three", ()
   }
 });
 
+test("every skill's accept.timing is inline or deferred", () => {
+  // `never` is expressed through accept.when; orchestrate's accept gate reads when before timing.
+  for (const name of readdirSync(new URL("../skills/", import.meta.url), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)) {
+    const skill = readFileSync(new URL(`../skills/${name}/SKILL.md`, import.meta.url), "utf8");
+    const timing = skill.match(/^      timing: (\S+)$/m)?.[1];
+    assert.ok(["inline", "deferred"].includes(timing), `${name} accept.timing must be inline|deferred, got ${timing}`);
+  }
+});
+
 test("orchestrate inlines the Claude tier mapping exactly as the claude adapter declares it", () => {
   // adapters/ never reaches an installed project, so the orchestrator reads the mapping from its own text.
   const skill = readFileSync(new URL("../skills/orchestrate/SKILL.md", import.meta.url), "utf8");

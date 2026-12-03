@@ -366,12 +366,16 @@ When a run is `split` and the stories can run side by side:
 
 ## Accept gate
 
-| Skill's `accept.timing` | Skill's `authority`                                               | Action                                                                                        |
-| ----------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `inline`                | any                                                               | Stop now. Get human sign-off before continuing.                                               |
-| `deferred`              | reversible / low blast                                            | Record it for the final acceptance batch.                                                     |
-| `deferred`              | **irreversible / high blast** (spend, send, deploy, delete, sign) | **Override to inline.** Stop and get sign-off now. A deferred review cannot un-send an email. |
-| `never`                 | any                                                               | No human. Continue.                                                                           |
+Read `accept.when` first: it is the condition (`never`, `always`, or a
+condition such as `scope is high-risk`). `accept.timing` says when to ask
+once the condition holds.
+
+| `accept.when` | `accept.timing` | Skill's `authority`                                               | Action                                                                                        |
+| ------------- | --------------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| does not hold | any             | reversible / low blast                                            | No human. Continue.                                                                           |
+| holds         | `inline`        | any                                                               | Stop now. Get human sign-off before continuing.                                               |
+| holds         | `deferred`      | reversible / low blast                                            | Record it for the final acceptance batch.                                                     |
+| any           | any             | **irreversible / high blast** (spend, send, deploy, delete, sign) | **Override to inline.** Stop and get sign-off now. A deferred review cannot un-send an email. |
 
 You are the teeth. The fields are only data; you enforce them.
 

@@ -44,7 +44,9 @@ reject the whole file.
 (`stories/<slug>.md`, `code_diff`). The orchestrator matches them by meaning —
 do not expect string equality when reading the graph.
 
-`accept.timing`:
+`accept.when` is the condition for asking a human at all: `never`, `always`,
+or a condition such as `scope is high-risk`. `accept.timing` applies only when
+the condition holds:
 
 - `deferred` (default) — batch the human check at the end (lights-out middle).
 - `inline` — block now. Forced by the orchestrator when `authority` is
