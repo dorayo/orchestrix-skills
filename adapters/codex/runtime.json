@@ -9,6 +9,7 @@
     "shell.execute": "runtime shell tool",
     "web.read": "runtime web tools when enabled",
     "agent.spawn": "optional collaboration tools; otherwise sequential fallback",
+    "human.dialogue": "the main session only; isolated agents do not talk to the human",
     "design.canvas": "not available; design skills write standalone HTML files",
     "forge.pr": "runtime shell tool + the forge CLI (gh | glab) named by core-config collaboration.forge; op table in the pull-request skill"
   },

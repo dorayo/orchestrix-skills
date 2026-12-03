@@ -55,6 +55,12 @@ no step above intent.
    runtime has no isolated-agent capability, execute leaves sequentially in the
    current context, reloading only the declared inputs before each step. Isolation
    is preferred; it is not required for correctness.
+   **A skill that requires `human.dialogue` runs in your own context, never as
+   an isolated dispatch** (`brainstorm`, `deploy`, `pull-request`): it asks the
+   human questions or needs a sign-off partway through, and a dispatched agent
+   cannot reach the human. Load it with the runtime's skill tool and follow it
+   yourself. It then runs on your model, not its tier: record that in the `step`
+   event.
 5. **Verify (gate) — executable, not prose.** Prove the skill's `verify` with a
    real command you run yourself via Bash, and capture the proof:
 

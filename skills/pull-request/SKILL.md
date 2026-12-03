@@ -5,7 +5,7 @@ license: MIT
 allowed-tools: [Read, Bash]
 metadata:
   requires:
-    capabilities: [filesystem.read, shell.execute, forge.pr]
+    capabilities: [filesystem.read, shell.execute, forge.pr, human.dialogue]
     model: cheap
   contract:
     inputs: [branch, story, verification_report, "ac_traceability?", "review_report?", "smoke_report?", "design_review_report?", "pr?"]

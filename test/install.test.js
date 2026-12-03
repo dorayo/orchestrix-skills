@@ -176,6 +176,18 @@ test("every skill declares a model tier and both adapters resolve all three", ()
   }
 });
 
+test("both adapters map every capability a skill requires", () => {
+  const required = new Set();
+  for (const name of readdirSync(new URL("../skills/", import.meta.url), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)) {
+    const line = readFileSync(new URL(`../skills/${name}/SKILL.md`, import.meta.url), "utf8").match(/^    capabilities: \[(.*)\]$/m)?.[1] ?? "";
+    for (const cap of line.split(",")) required.add(cap.trim().replace(/^"|"$/g, "").replace(/\?$/, ""));
+  }
+  for (const runtime of ["claude", "codex"]) {
+    const adapter = JSON.parse(readFileSync(new URL(`../adapters/${runtime}/runtime.json`, import.meta.url), "utf8"));
+    for (const cap of required) assert.ok(adapter.capabilities[cap], `${runtime} adapter must map ${cap}`);
+  }
+});
+
 test("every skill's accept.timing is inline or deferred", () => {
   // `never` is expressed through accept.when; orchestrate's accept gate reads when before timing.
   for (const name of readdirSync(new URL("../skills/", import.meta.url), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)) {

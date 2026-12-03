@@ -15,6 +15,8 @@ reads `metadata.contract` to wire, gate, and verify.
 Runtime-neutral capability requirements live under
 `metadata.requires.capabilities` using names such as `filesystem.read`,
 `filesystem.write`, `shell.execute`, `web.read`, and optional `agent.spawn?`.
+`human.dialogue` marks a skill that talks to the human partway through; the
+orchestrator runs it in its own context, never as an isolated agent.
 Adapters map those names to runtime tools. Runtime-specific tool names are not
 part of the orchestration contract.
 

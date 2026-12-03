@@ -5,7 +5,7 @@ license: MIT
 allowed-tools: [Read, Bash]
 metadata:
   requires:
-    capabilities: [filesystem.read, shell.execute]
+    capabilities: [filesystem.read, shell.execute, human.dialogue]
     model: capable
   contract:
     inputs: [accepted_deliverable, target]

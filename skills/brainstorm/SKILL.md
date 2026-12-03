@@ -5,7 +5,7 @@ license: MIT
 allowed-tools: [Read, Write, Grep, Glob]
 metadata:
   requires:
-    capabilities: [filesystem.read, filesystem.write]
+    capabilities: [filesystem.read, filesystem.write, human.dialogue]
     model: frontier
   contract:
     inputs: [intent, project_context]
