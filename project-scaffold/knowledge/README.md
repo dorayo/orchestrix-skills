@@ -33,5 +33,6 @@ the accept gate is the value anchor for work products.
   brainstorm and design-architecture).
 - `registry/` — structured facts: the actual api / db / models (read by
   brainstorm, design-architecture, draft-story, implement, investigate,
-  smoke-test, deploy, and the design-* skills; updated by implement as they
-  are built).
+  smoke-test, deploy, and the design-* skills; written by map-codebase on
+  entry, design-architecture per decision, and implement as things are
+  built).

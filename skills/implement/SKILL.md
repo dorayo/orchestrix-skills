@@ -11,7 +11,8 @@ metadata:
     inputs: [spec_or_story, acceptance_criteria, scope, "qa_feedback?"]
     reads: [taste/coding-standards, registry/api, registry/db]
     outputs: [code_diff, ac_traceability, test_files]
-    authority: "Write src/ and tests/. No production, no deploy, no network spend."
+    updates: ["registry/api?", "registry/db?"]
+    authority: "Write src/ and tests/, and record the endpoints and data models this change built in registry/api and registry/db. No production, no deploy, no network spend."
     verify: "run-tests is green AND every acceptance criterion has evidence (file:line + test)."
     accept:
       when: "scope is high-risk"
@@ -75,7 +76,17 @@ not evidence.
 - You cannot explain why the test failed
 - "I will add tests after" / "too simple to test" / "just this once"
 
+## Registry writeback
+
+When the change adds or changes an endpoint or a data model, record it in
+`registry/api` / `registry/db` (physical path from `core-config.yaml`) so
+`draft-story` and later runs read what exists, not what existed. Follow the
+metabolism governance in `orchestrate`: read the file first, match on the
+entry's key (`path` for endpoints, the model name for models), update an
+existing entry in place, and record only what the code now does. Set `story`
+to the story slug, or to the spec's `origin` when the work was not split.
+
 ## Done
 
-`run-tests` is green, every AC has evidence. Output `code_diff`,
-`ac_traceability`, and `test_files`.
+`run-tests` is green, every AC has evidence, the registry matches what was
+built. Output `code_diff`, `ac_traceability`, and `test_files`.

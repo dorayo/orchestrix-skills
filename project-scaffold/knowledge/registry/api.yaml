@@ -10,6 +10,6 @@ endpoints: [] # implement appends here as endpoints are built
 #     request:  { email: string, password: string }
 #     response: { token: string }
 #     errors:   [ "400 Email required", "401 Invalid credentials" ]
-#     story:    user-login        # the story that produced it (origin trace)
+#     story:    user-login        # the story slug, or the spec origin when unsplit
 #     added_by: implement
 #     added:    2026-06-27
