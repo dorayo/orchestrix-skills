@@ -59,11 +59,15 @@ are different gates; never merge them.
 intent
   └─ orchestrate (root: warm context, wires skills by output→input, enforces gates)
        ├─ brainstorm ──(needs facts?)─→ research
+       ├─ (existing repo?) ──→ map-codebase
        ├─ (has UI?) ──→ design-directions (human picks a rendered direction) → design-system (once) → design-ui
        ├─ (arch decision?) ──→ design-architecture
-       └─ (split?) draft-story; then implement → run-tests → review-code → commit ──(team mode)─→ pull-request
-                                      ↑ verify         ↑ design-review (UI only)
-                                      (objective)      ↑ accept (batched)
+       ├─ (split?) draft-story; then implement → run-tests → review-code → commit ──(team mode)─→ pull-request
+       │                              ↑ verify         ↑ design-review (UI only)
+       │                              (objective)      ↑ accept (batched)
+       ├─ (verify failing, cause unknown?) ──→ investigate
+       ├─ (runnable app?) ──→ smoke-test
+       └─ (accepted + ship it?) ──→ deploy
 ```
 
 Human gates are front-loaded (planning = direction) and at the very end
@@ -74,6 +78,7 @@ Human gates are front-loaded (planning = direction) and at the very end
 | Skill                 | Phase                    | accept             |
 | --------------------- | ------------------------ | ------------------ |
 | `orchestrate`         | root                     | inline (delivery)  |
+| `map-codebase`        | entry (brownfield)       | never              |
 | `brainstorm`          | planning                 | inline (hard gate) |
 | `research`            | planning (optional)      | never              |
 | `design-directions`   | planning (UI, once)      | inline             |
@@ -82,11 +87,14 @@ Human gates are front-loaded (planning = direction) and at the very end
 | `design-architecture` | planning (when needed)   | inline             |
 | `draft-story`         | planning (split only)    | inline (direction) |
 | `implement`           | build                    | deferred           |
+| `investigate`         | build (rework)           | never              |
 | `run-tests`           | build (verify primitive) | never              |
 | `review-code`         | build                    | deferred           |
 | `design-review`       | build (UI only)          | deferred           |
+| `smoke-test`          | acceptance (runnable)    | never              |
 | `commit`              | build                    | deferred           |
 | `pull-request`        | build (team mode)        | inline (first open) |
+| `deploy`              | release                  | inline             |
 
 ## Attribution
 

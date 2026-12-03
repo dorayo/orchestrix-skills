@@ -26,9 +26,12 @@ the accept gate is the value anchor for work products.
 
 ## Slices
 
-- `taste/` — declarative taste: how things should be made (read by implement,
-  review-code, design-ui).
+- `taste/` — declarative taste: how things should be made (read by
+  brainstorm, draft-story, implement, investigate, review-code, and the
+  design-* skills).
 - `architecture/` — system structure, conventions, and decisions (read by
-  draft-story, design-architecture, implement).
+  brainstorm and design-architecture).
 - `registry/` — structured facts: the actual api / db / models (read by
-  draft-story, implement; updated by implement as they are built).
+  brainstorm, design-architecture, draft-story, implement, investigate,
+  smoke-test, deploy, and the design-* skills; updated by implement as they
+  are built).

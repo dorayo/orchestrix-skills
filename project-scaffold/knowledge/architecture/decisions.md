@@ -1,7 +1,6 @@
 # architecture/decisions
 
-ADR-style entries that `draft-story`, `design-architecture`, and `implement`
-read. One entry per decision, terse, with provenance. Append-only; supersede,
+ADR-style entries that `brainstorm` and `design-architecture` read. One entry per decision, terse, with provenance. Append-only; supersede,
 do not rewrite. Seed is empty — this is honest: THIS project has made no
 architecture decisions yet. Entries are appended by `design-architecture` (or a
 human), never shipped as scaffold defaults.

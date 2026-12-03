@@ -137,14 +137,12 @@ the seed blank: `theme`, `motion.reduced_motion`, and `focus.visible_style`
 are decisions, and a blank one reads to `design-review` as unspecified rather
 than as "not needed". This is the source `design-ui` reads.
 
-**Backfilling an older system.** An upgrade refreshes skills but never rewrites
-an existing `knowledge/` — that brain belongs to the project. So a system
-authored before `theme`, `focus.visible_style`, `motion.reduced_motion`, and
-`typography.measure` existed will simply be missing them, and `design-review`
-will report every dependent check against an assumed bar. When you re-run on
-such a project, add those fields rather than re-authoring the whole system:
-keep every existing value untouched, fill only the gaps, and give the new
-entries their own `added` date and approver. Adding a dark palette to a
+**Backfilling a system.** The project owns `knowledge/`; installs never
+rewrite it. When `taste/design-system` lacks `theme`, `focus.visible_style`,
+`motion.reduced_motion`, or `typography.measure`, `design-review` checks
+against an assumed bar, so add the missing fields rather than re-authoring
+the whole system: keep every existing value untouched, fill only the gaps,
+and give the new entries their own `added` date and approver. Adding a dark palette to a
 light-only product is a real design decision — put it on the sheet and through
 the same accept gate as the rest, don't infer it.
 

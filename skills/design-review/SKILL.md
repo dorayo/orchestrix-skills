@@ -84,12 +84,11 @@ the app for it. When you must launch it yourself, follow the same protocol
 Record which modes you actually rendered. An unrendered mode is `untested`,
 never a passing one.
 
-## When the design system predates these fields
+## When the design system lacks a field
 
-A `taste/design-system` written before `theme`, `focus.visible_style`, and
-`motion.reduced_motion` existed will not carry them — and an upgrade never
-rewrites an existing brain, so this is the normal case for any project older
-than those fields. **A missing field is unspecified, not satisfied:**
+A `taste/design-system` can lack `theme`, `color.contrast_floor`,
+`focus.visible_style`, or `motion.reduced_motion`. **A missing field is
+unspecified, not satisfied:**
 
 | Missing                 | Assume                                | Consequence                                                                     |
 | ----------------------- | ------------------------------------- | ------------------------------------------------------------------------------- |

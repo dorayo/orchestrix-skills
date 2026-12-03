@@ -176,6 +176,14 @@ test("every skill declares a model tier and both adapters resolve all three", ()
   }
 });
 
+test("orchestrate inlines the Claude tier mapping exactly as the claude adapter declares it", () => {
+  // adapters/ never reaches an installed project, so the orchestrator reads the mapping from its own text.
+  const skill = readFileSync(new URL("../skills/orchestrate/SKILL.md", import.meta.url), "utf8");
+  const { models } = JSON.parse(readFileSync(new URL("../adapters/claude/runtime.json", import.meta.url), "utf8"));
+  const inline = Object.entries(models).map(([tier, model]) => `\`${tier}\` → \`${model}\``).join(", ");
+  assert.ok(skill.replace(/\s+/g, " ").includes(`Claude Code: ${inline}`), `orchestrate must state "Claude Code: ${inline}"`);
+});
+
 test("install ignores .orchestrate/ exactly once and keeps the rest of .gitignore", (t) => {
   const project = temporaryProject();
   t.after(() => rmSync(project, { recursive: true, force: true }));

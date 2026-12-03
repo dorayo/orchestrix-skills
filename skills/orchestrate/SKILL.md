@@ -55,15 +55,15 @@ no step above intent.
    current context, reloading only the declared inputs before each step. Isolation
    is preferred; it is not required for correctness.
 5. **Verify (gate) — executable, not prose.** Prove the skill's `verify` with a
-   REAL command you run yourself via Bash, and capture the proof:
+   real command you run yourself via Bash, and capture the proof:
 
    ```
    .orchestrate/verify/step-<n>-attempt-<k>.log   ← exact command + exit code + output tail
    ```
 
    The command comes from the step's nature (test runner, build, `git fsck`,
-   `test -f`, a curl against the running app …) — pick the one that would FAIL
-   if the claim were false. The subagent's own success report is NOT
+   `test -f`, a curl against the running app …) — pick the one that would fail
+   if the claim were false. The subagent's own success report is not
    verification. A prose-only verify is acceptable only when no command can
    prove the claim (e.g. judging tone) — say so in the log file. If verify
    fails, re-dispatch the **same** skill with the failure as feedback (see
@@ -71,8 +71,8 @@ no step above intent.
 6. **Accept (gate).** Apply the rule below. Then continue — do not pause to ask
    "should I keep going?" mid-run.
 7. **Repeat** 3–6 until the intent is fulfilled.
-8. **Final acceptance.** FIRST re-read the intent from the `run_start` ledger
-   line and check the assembled result against IT — every step passing its own
+8. **Final acceptance.** First re-read the intent from the `run_start` ledger
+   line and check the assembled result against it — every step passing its own
    verify does not prove the composition serves the intent (steps can each be
    right while the whole drifts). Then present the batched deferred accepts and
    a final review to the human, once. Apply corrections (see Metabolism), then
@@ -93,26 +93,26 @@ absent, fall back to the scaffold defaults (`knowledge/taste`,
 This is what makes brownfield work: a project keeps its brain wherever it
 already lives, the mapping changes, the skills do not.
 
-**Exception — the ledger/verify path is a FIXED platform protocol, not a
+**Exception — the ledger/verify path is a fixed platform protocol, not a
 namespace.** Always write to `.orchestrate/ledger.jsonl` and
 `.orchestrate/verify/…` literally. The platform polls that exact path to render
-live progress; it is NOT resolved through `core-config.yaml` and must not be
+live progress; it is not resolved through `core-config.yaml` and must not be
 remapped.
 
 ## First-run preflight (brownfield guard)
 
 Emergent wiring alone can silently skip brownfield entry. So after binding
-intent, run two DETERMINISTIC checks (cheap: one `ls`/`test -d` each on the
+intent, run two deterministic checks (cheap: one `ls`/`test -d` each on the
 resolved paths):
 
-1. **Empty registry + existing code → map-codebase is MANDATORY.** If the
+1. **Empty registry + existing code → map-codebase is required.** If the
    resolved `registry/*` namespace is empty or missing AND the repo already
    contains source code, wire `map-codebase` before any design or build skill.
    This is a hard rule, not a description-match: building on an unmapped
    codebase produces changes that fight it.
 2. **Empty taste → surface it once.** If the resolved `taste/*` namespace is
    empty — no project-specific entries; file headers, shape comments, and
-   unedited scaffold examples do NOT count — tell the human at the front gate: the brain has no preferences yet;
+   unedited scaffold examples do not count — tell the human at the front gate: the brain has no preferences yet;
    offer to draft `taste/coding-standards` from existing material (CLAUDE.md,
    lint configs, review conventions) for their approval. Never seed taste
    without human sign-off (opinions enter the brain only through a human —
@@ -150,8 +150,8 @@ write the new `plan` line and say why at the next gate.
 
 ## Hard wiring rules (what emergence cannot reach)
 
-Output→input matching wires most of the graph. Two skills it structurally
-CANNOT reach — wire these by rule, not by match:
+Output→input matching wires most of the graph. Four steps it structurally
+cannot reach — wire these by rule, not by match:
 
 1. **`smoke-test` is the acceptance floor for runnable apps.** Nothing in the
    graph outputs its `flows` or `run_instructions`, so no output→input match
@@ -163,7 +163,7 @@ CANNOT reach — wire these by rule, not by match:
    proves the product — green unit tests are not this evidence. A `failed` or
    `untested` verdict is a real result: carry it into final acceptance
    verbatim, never round it up to passed.
-2. **Direction → system → screens.** `design-ui` READS `taste/design-system`
+2. **Direction → system → screens.** `design-ui` reads `taste/design-system`
    and never produces it; `design-system` codifies a direction and never
    invents one. If UI work is wired and the resolved `taste/design-system`
    namespace is empty:
@@ -383,20 +383,20 @@ at the gate, never to the leaf. Record the URL or path in the `gate` event's
 `shows` field. Asking a human to approve a design from a token file or a
 prose spec is a failed gate.
 
-## Rework is a loop, not a skill — and the loop is BOUNDED
+## Rework is a loop, not a skill — and the loop is bounded
 
 A failed `verify` or a `changes_requested` review is not a separate "fix" step.
 Re-dispatch the same skill with the feedback as an input (e.g. `qa_feedback`).
 Same capability, new input.
 
-**Rework without understanding is a coin flip.** If a verify failure's CAUSE
+**Rework without understanding is a coin flip.** If a verify failure's cause
 is not understood after the first failed attempt, dispatch `investigate` before
 spending the next attempt — its `root_cause_report` becomes the re-dispatch's
 `qa_feedback`. An attempt aimed at a stated mechanism converges; an attempt
 aimed at a symptom re-rolls the dice.
 
 **Hard cap: 3 attempts per step.** If a step's verify still fails on attempt 3,
-STOP the run — do not burn a 4th attempt. Write a `gate` event to the ledger
+stop the run — do not burn a 4th attempt. Write a `gate` event to the ledger
 (`{"e":"gate","kind":"rework_exhausted","question":"step <n> (<skill>) failed 3
 attempts: <one-line why>"}`), summarize the three failures for the human, and
 stop for their decision. A step that cannot pass its own verify after three
@@ -408,16 +408,16 @@ tokens.
 When the human corrects something at final acceptance ("not on-brand", "wrong
 tone"), fold it back into `taste/*` (preferences) or `registry/*` (facts about
 this codebase), so the next run starts smarter. The run teaches the
-organization — but memory rots without curation, so writeback is GOVERNED:
+organization — but memory rots without curation, so writeback is governed:
 
 1. **Read before write.** Open the target file first. An existing entry on the
-   same topic gets UPDATED in place — never append a near-duplicate.
+   same topic gets updated in place — never append a near-duplicate.
 2. **Contradiction = replacement.** A correction that contradicts an existing
-   entry REPLACES it (add a short `supersedes: <old rule> (<date>)` note).
+   entry replaces it (add a short `supersedes: <old rule> (<date>)` note).
    Never leave both standing — two contradictory rules poison every later run
    that reads them.
 3. **Durable preferences only.** Taste holds style/architecture/process
-   preferences that apply to FUTURE runs. One-off task facts, transient state,
+   preferences that apply to future runs. One-off task facts, transient state,
    and anything the repo or ledger already records do not belong there.
 4. **One lesson per entry** — imperative phrasing, a one-line why, and a date.
 5. **Size bound: ~100 lines per file.** If a write would push past it,
@@ -434,8 +434,8 @@ the test runner) lands in registry.
 
 ## The ledger (`.orchestrate/ledger.jsonl`)
 
-The ledger is the run's durable state — for YOU (recover after compaction or an
-interrupted session: trust it and `git log`, not memory) and for MACHINES (the
+The ledger is the run's durable state — for you (recover after compaction or an
+interrupted session: trust it and `git log`, not memory) and for machines (the
 platform renders it as live progress). It is append-only JSONL: one JSON event
 per line, appended with `Bash` (`echo '<json>' >> .orchestrate/ledger.jsonl`).
 Never rewrite or delete lines. Timestamps: `date -u +%FT%TZ`.
@@ -464,7 +464,7 @@ a false claim.
 ## Resume — cold re-entry (deterministic, not from memory)
 
 Whenever you enter with an existing ledger — after compaction, an interrupted
-session, or a wake-up — do NOT continue from what you remember. Replay:
+session, or a wake-up — do not continue from what you remember. Replay:
 
 1. Read `.orchestrate/ledger.jsonl`. The active run is the last `run_start`
    with no matching `run_end`. Its `intent` line — not your recollection — is
@@ -473,7 +473,7 @@ session, or a wake-up — do NOT continue from what you remember. Replay:
    `skipped` steps are closed; prior `attempt` values count toward each step's
    cap of 3.
 3. **A dangling `dispatched`** (no `done`/`failed`/`skipped` after it) means
-   that attempt was cut off mid-flight. Trust it in NEITHER direction: run that
+   that attempt was cut off mid-flight. Trust it in neither direction: run that
    step's verify command now. Pass → append its `done` with the evidence.
    Fail → re-dispatch as the next attempt.
 4. Continue the loop from the first open step. If the run was stopped at a
@@ -495,8 +495,10 @@ session, or a wake-up — do NOT continue from what you remember. Replay:
 ## Model tier
 
 Every skill declares `metadata.requires.model: frontier | capable | cheap`.
-Resolve it through the adapter (`adapters/<runtime>/runtime.json` → `models`)
-and state the resolved model on every dispatch. The tiers encode where
+Resolve it to a model and state the resolved model on every dispatch. On
+Claude Code: `frontier` → `fable`, `capable` → `opus`, `cheap` → `haiku`. On
+another runtime, use the mapping in its project instructions (Codex: the
+Orchestrix block in `AGENTS.md`). The tiers encode where
 judgment lives: design and review skills are `frontier` because a weaker
 model converges on the generic default and a weaker reviewer misses what the
 implementer missed; mechanical skills are `cheap`.
