@@ -46,7 +46,10 @@ command that undoes this deploy, you are not ready to run the one that does it.
    Put both in the report BEFORE deploying.
 2. **Inline human gate (this skill's accept).** Present: target, version to
    ship, one-line change summary, rollback command. Deploy only on explicit
-   sign-off. This gate cannot be batched or deferred.
+   sign-off. This gate cannot be deferred. When the orchestrator's release
+   gate, answered just before this step, showed all four for this target and
+   the human approved it, that approval is this sign-off: do not ask twice.
+   A different version, target, or rollback since then needs a fresh one.
 3. **Deploy** with the documented command. Capture the full output to
    `.orchestrate/verify/deploy-<target>.log`.
 4. **Post-verify against the LIVE target.** A real HTTP request (or the
