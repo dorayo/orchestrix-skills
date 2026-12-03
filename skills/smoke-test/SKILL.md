@@ -2,7 +2,7 @@
 name: smoke-test
 description: Use when the deliverable is a runnable app or service and its real user flows must be proven working from the OUTSIDE (browser/HTTP/CLI) before acceptance — unit tests passing is not that proof.
 license: MIT
-allowed-tools: [Read, Bash, Grep, Glob]
+allowed-tools: [Read, Write, Bash, Grep, Glob]
 metadata:
   requires:
     capabilities: [filesystem.read, shell.execute]
@@ -11,7 +11,7 @@ metadata:
     inputs: [run_instructions, flows, "qa_feedback?"]
     reads: [registry/app]
     outputs: [smoke_report, verify_evidence]
-    authority: "Start and stop the app locally; drive it via browser automation, HTTP, or CLI. Read-only on source. No deploy, no external spend, no mutations outside the app's own local state."
+    authority: "Start and stop the app locally; drive it via browser automation, HTTP, or CLI. Read-only on source; writes only under .orchestrate/verify/. No deploy, no external spend, no mutations outside the app's own local state."
     verify: "self — this skill PRODUCES the acceptance evidence; every flow verdict points at a captured artifact."
     accept:
       when: "never — the evidence feeds final acceptance; it does not replace it."
@@ -57,7 +57,10 @@ passed (with evidence) | failed (with evidence) | untested (with the reason)
    Use the highest-fidelity driver the flow needs: an interactive UI flow
    "verified" by curling `/` is `untested`, not `passed`.
 5. **Capture evidence per flow** to `.orchestrate/verify/smoke-<flow-slug>.log`
-   (the exact command/steps + relevant output tail, or the screenshot path).
+   (the exact command/steps + relevant output tail, or the screenshot path),
+   and write the report below to `.orchestrate/verify/smoke-report.md`. Every
+   file this skill writes goes under `.orchestrate/verify/`, a fixed path the
+   orchestrator and `pull-request` read.
 6. **ALWAYS clean up** — kill the processes you started (and only those),
    remove temp state you created. Cleanup runs even when flows fail.
 

@@ -363,6 +363,11 @@ runtime, not this skill, moves the base checkout.
 
    Record a `gate` event with `kind: "release"`, end the turn, and wait. The
    human may approve, ask to integrate locally only, or stop.
+
+   When `git fetch origin` shows that neither `origin/<base>` nor `<base>` has
+   a commit the branch lacks, step 3 has nothing to merge: re-run the verify,
+   then ask step 2's question and this proposal as one gate, still recorded
+   as `kind: "release"`. Otherwise they are two stops.
 5. **Publish on approval.** In the proposal's order, push from the workspace
    with `git push origin HEAD:<base>`. Never force. A rejected push means
    `<base>` moved on the remote: go back to step 3. Each round counts toward
@@ -490,7 +495,7 @@ Events and when to write them:
 | `workspace` | collaboration mode only, right after `run_start` | `{"e":"workspace","run":"...","branch":"story/<origin>/<slug>","path":"<absolute workspace path>","base":"<origin/base sha at claim>","ts":"..."}` |
 | `plan` | after wiring the graph, and EVERY time the graph changes | `{"e":"plan","run":"...","steps":[{"n":1,"skill":"research","title":"..."}, …]}` — full current plan; latest `plan` line wins; steps may be added, never removed |
 | `step` | immediately BEFORE each dispatch, and again after its verify | `{"e":"step","run":"...","n":3,"skill":"implement","status":"dispatched\|done\|failed\|skipped","attempt":1,"model":"<resolved model, or session>","evidence":"<file or one-line result>","ts":"..."}` — rework = same `n`, next `attempt`; a step a replan made obsolete gets `skipped` with the reason in `evidence` (plan lines are never removed, so this is how an obsolete step closes) |
-| `gate` | when stopping at a human gate | `{"e":"gate","run":"...","kind":"inline_accept","question":"...","shows":"<artboard URL or path, visual gates only>","ts":"..."}` |
+| `gate` | when stopping at a human gate | `{"e":"gate","run":"...","kind":"inline_accept\|final_accept\|release\|rework_exhausted","question":"...","shows":"<artboard URL or path, visual gates only>","ts":"..."}` |
 | `run_end` | at delivery or abandonment | `{"e":"run_end","run":"...","result":"delivered\|paused\|abandoned","pr":"<PR/MR URL, collaboration mode only>","ts":"..."}` |
 
 A step recorded `done` is done — do not re-dispatch it. `evidence` on a `done`

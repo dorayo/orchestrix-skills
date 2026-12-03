@@ -1,9 +1,10 @@
 # registry/api — structured record of this project's API surface.
-# Read by draft-story (to wire Interfaces) and implement. Updated by implement
-# (metabolism) as endpoints are built. Seed is empty — this is honest: no
-# endpoints exist yet. Add records in the shape shown below.
+# Read by draft-story (to wire Interfaces), design-architecture, and implement.
+# Written by map-codebase on brownfield entry, design-architecture per
+# decision, and implement as endpoints are built. The scaffold ships it empty;
+# add records in the shape shown below.
 
-endpoints: [] # implement appends here as endpoints are built
+endpoints: [] # one record per endpoint, keyed by path
 
 # Record shape (copy for each new endpoint):
 #   - path: "POST /auth/login"
