@@ -187,9 +187,9 @@ cannot reach — wire these by rule, not by match:
    acceptance criteria, final acceptance against the original intent, then
    `deploy` if asked. N green PRs or N landed stories prove N stories; they do not prove the
    composition. No output→input match reaches this step.
-4. **A workspace run ends in a release offer.** In a workspace run (below),
-   once the human accepts integration, wire `deploy` for every target the
-   release proposal names. Nothing outputs a `target`, so emergence never
+4. **A workspace or solo run ends in a release offer.** In a workspace or
+   solo run (below), once the human accepts integration, wire `deploy` for
+   every target the release proposal names. Nothing outputs a `target`, so emergence never
    reaches it.
 
 ## Collaboration (team mode, opt-in)
@@ -300,6 +300,32 @@ declares the app parallel-safe (per-workspace database name, port from
 `$PORT` or `0`, distinct compose project), run those two skills under a lock
 file in the git common dir (`git rev-parse --git-common-dir`) so only one
 workspace drives an app at a time.
+
+## Solo runs (own branch, same checkout)
+
+Applies when `core-config.yaml` has no `collaboration:` block and the run is
+not in a separate worktree (`git rev-parse --git-dir` equals
+`git rev-parse --git-common-dir`). `commit` refuses the base branch, so the
+run builds on a branch of its own and integrates only after acceptance.
+
+1. **Branch at the front gate.** If the checkout is on `<base>` (the remote's
+   default branch), say at the front gate that the run builds on
+   `run/<run id>`; name any uncommitted files so the human can keep them out
+   of the run. Before the first build step, `git switch -c run/<run id>`.
+   If the checkout is already on another branch, the run builds there and
+   that branch is the human's: commit on it, skip steps 2–3, and never merge
+   it into `<base>`.
+2. **Integrate after acceptance.** Run Workspace runs steps 2–4 on the run
+   branch: ask, merge `origin/<base>` and `<base>` into it, re-verify, and
+   propose the release. Never touch `<base>` before the human answers.
+3. **Land on approval.** `git switch <base>`, `git merge --ff-only run/<run id>`,
+   then `git branch -d run/<run id>`. A failed fast-forward means `<base>`
+   moved: switch back and repeat step 2 (each round counts toward the cap
+   of 3). Then push and deploy as Workspace runs step 5 says, from `<base>`
+   with `git push origin <base>`. Local integration only → land, push nothing.
+
+On resume, the active run lives on `run/<run id>`: switch to it if the
+checkout is elsewhere.
 
 ## Workspace runs (isolated branch, integrated locally)
 
@@ -558,6 +584,8 @@ implementer missed; mechanical skills are `cheap`.
   `split` run as one diff
 - Starting parallel story runs before the story files are on base, or without
   the split gate
+- Solo run: committing on `<base>`, merging the human's own branch into
+  `<base>`, or moving `<base>` before the release gate
 - Workspace run: touching the base checkout, integrating without asking, or
   merging a sibling workspace's unaccepted branch
 - Workspace run: pushing without a `release` gate, force-pushing, or publishing

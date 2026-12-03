@@ -126,6 +126,9 @@ The root skill is where the interesting engineering lives. Beyond wiring:
   stories only when parts ship separately, run in parallel, or are too large
   to verify in one diff; a runtime that can start parallel workspaces runs
   them side by side.
+- **A solo run builds on its own branch.** Without team mode, a run started on
+  the base branch builds on `run/<id>` and fast-forwards base only after the
+  human accepts the result and approves the release.
 - **A workspace run releases itself, gated.** When a runtime runs a goal in its
   own worktree without a forge, the run asks before integrating, merges the
   remote and local base, re-verifies, and proposes the release (commits,
