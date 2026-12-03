@@ -2,7 +2,7 @@
 name: orchestrate
 description: Use when a goal must be delivered end-to-end by composing skills, with the human approving direction at the start and the result at the end.
 license: MIT
-allowed-tools: [Read, Write, Edit, Bash, Grep, Glob, Task, Skill, Artifact]
+allowed-tools: [Read, Write, Edit, Bash, Grep, Glob, Agent, Skill, Artifact]
 metadata:
   version: 10
   requires:
@@ -49,8 +49,9 @@ no step above intent.
    `core-config.yaml` (see Namespace resolution). If the runtime supports isolated
    agents, run each leaf as a fresh dispatch on the model its `requires.model`
    tier resolves to (see Model tier).
-   Dispatch independent steps concurrently and await them in the same turn; keep
-   dependent steps sequential. Never fire-and-forget a background agent. If the
+   Dispatch independent steps concurrently; keep dependent steps sequential.
+   Wait for every dispatched result before starting a step that depends on it,
+   and never end the run while a dispatched step is still running. If the
    runtime has no isolated-agent capability, execute leaves sequentially in the
    current context, reloading only the declared inputs before each step. Isolation
    is preferred; it is not required for correctness.
